@@ -3,3 +3,6 @@ node_modules/
 planche.py
 sheet.py
 preparer.py
+trams_vue.py
+trams_planche.py
+tiles/

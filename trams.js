@@ -25,7 +25,7 @@ const inject = (glb) => { const n = glb.readUInt32LE(12), j = JSON.parse(glb.sub
   const h = Buffer.alloc(20); h.writeUInt32LE(0x46546C67, 0); h.writeUInt32LE(2, 4); h.writeUInt32LE(28 + t.length + off, 8); h.writeUInt32LE(t.length, 12); h.writeUInt32LE(0x4E4F534A, 16);
   const h2 = Buffer.alloc(8); h2.writeUInt32LE(off, 0); h2.writeUInt32LE(0x004E4942, 4); return Buffer.concat([h, t, h2, ...parts]); };
 for (const ref of Object.keys(NAMES)) {
-  const scene = new THREE.Group(), T = makeTrain(ref, scene), train = new THREE.Group(); train.name = NAMES[ref];
+  const scene = new THREE.Group(), T = makeTrain(ref, scene), train = new THREE.Group(); train.name = NAMES[ref]; T.setDest({ 1: 'Odysseum', 2: 'Jacou', 3: 'Juvignac', 4: 'Garcia Lorca', 5: 'Clapiers' }[ref]);
   const total = T.mods.reduce((a, c) => a + c.ml, 0) + GAP * (T.mods.length - 1); let x = -total / 2;
   T.mods.forEach((m, i) => { const car = m.grp; car.name = 'caisse-' + (i + 1); car.position.set(x + m.ml / 2, 0, 0); x += m.ml + GAP;
     for (const o of car.children) { o.matrixAutoUpdate = true; o.material = std(o.material); if (!o.material.map && o.geometry.attributes.uv) { o.geometry = o.geometry.clone(); o.geometry.deleteAttribute('uv'); } }
